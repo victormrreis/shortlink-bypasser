@@ -1,6 +1,10 @@
-# Shortlink Bypasser (Bypass.city + Local Multi-Layer Unwrapper)
+# Shortlink Bypasser
 
-Userscript para **Tampermonkey / Violentmonkey** que combina o protocolo oficial do **[bypass.city](https://bypass.city)** (`adbypass.org`) com um **desempacotador recursivo local** para encurtadores em camadas (`?video=` / `?token=` em Base64 e URL-encode).
+Esta adaptação do userscript da equipe [bypass.city](https://bypass.city) para **Tampermonkey e Violentmonkey** trata links com vários redirecionamentos. A contribuição deste repositório é a leitura local de URLs codificadas em camadas e o ajuste da navegação para evitar que o mesmo destino abra em duas abas.
+
+> **Privacidade.** Parte do processamento ocorre no navegador. O script também se comunica com serviços externos, entre eles `bypass.city` e `adbypass.org`. Evite usá-lo com links privados, convites ou URLs que contenham dados de acesso. Confira o destino antes de fornecer informações pessoais.
+
+[Código da adaptação](bypass.user.js) · [Licença](LICENSE)
 
 ---
 
@@ -26,14 +30,9 @@ Todo o crédito pelo motor principal de resolução de encurtadores (Linkvertise
 
 ## O que foi adicionado/melhorado neste fork
 
-1. **Desempacotador Local Recursivo (0ms):**
-   - Resolve localmente links que escondem a URL final em múltiplas camadas de parâmetros (`video`, `token`, `url`, `q`, `link`, `dest`, `go`, `target`, `redirect`, `u`) alternando `URL Encode` e `Base64` (ex.: `cursoafiliado.online`, `bestwebhostinglist.com`, `/v.php`, `/v2.php`, `/v3.php`, `/link.php`, `/link2.php`, `/link3.php`, `google.com/url`).
-   - Caso um link resolvido pelo `bypass.city` retorne outro encurtador em camadas, o script desempacota todas as camadas restantes antes mesmo de redirecionar.
-2. **Remoção de Atrasos Artificiais e Abas Duplicadas:**
-   - Removidos os `sleep(2000)` e `sleep(3000)` do script original, tornando o redirecionamento imediato.
-   - Removido o fallback `window.open(..., "_blank")` após 200ms que causava abertura de abas duplicadas.
-3. **Cobertura Completa no `@match` e Zero Avisos no ESLint do Tampermonkey:**
-   - Adicionados ao cabeçalho `@match` os domínios alternativos do Linkvertise (`link-to.net`, `link-target.net`, `link-center.net`, `link-hub.net`, `direct-link.net`, `file-link.net`, `up-to-down.net`) e do `work.ink` (`workink.net`, `workink.one`, `workink.me`, `workink.click`).
+- **Leitura local.** Quando uma URL contém outra codificada em Base64 ou em formato de URL, o navegador pode interpretar as camadas sucessivas. Esse tratamento também se aplica ao endereço devolvido pelo serviço externo.
+- **Navegação.** A adaptação remove esperas fixas e uma segunda tentativa de abertura que podia gerar abas duplicadas. O tempo final ainda depende da rede e dos serviços consultados.
+- **Compatibilidade.** A lista de domínios em que o script pode ser executado fica nas entradas `@match` do [cabeçalho](bypass.user.js). Revise essa lista e as permissões antes da instalação.
 
 ---
 
